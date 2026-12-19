@@ -5,6 +5,11 @@ const STORE = 'ya-ya-score-tracker-v1';
 const CLOUD = 'ya-ya-score-cloud-v1';
 const SESSION = 'ya-ya-score-auth-session-v1';
 const ROW_ID = 'ya-ya-score-tracker';
+const DEFAULT_CLOUD = Object.freeze({
+  url: 'https://hjcajqmxxvfdkpvwlvmx.supabase.co',
+  key: 'sb_publishable_plZ3f3MPFmdTaRTAXBA-8Q_ZyogM7S7',
+  adminUid: '8ed9d52d-0fde-4772-b24b-fc3a01bc48dc'
+});
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const $ = id => document.getElementById(id);
 const today = () => {
@@ -30,9 +35,9 @@ function readJSON(key, fallback) {
 
 function getConfig() {
   const config = readJSON(CLOUD, null);
-  if (!config || typeof config.url !== 'string' || typeof config.key !== 'string' ||
-      !UUID_RE.test(config.adminUid || '')) return null;
-  return config;
+  if (config && typeof config.url === 'string' && typeof config.key === 'string' &&
+      UUID_RE.test(config.adminUid || '')) return config;
+  return DEFAULT_CLOUD;
 }
 
 let data = (() => {

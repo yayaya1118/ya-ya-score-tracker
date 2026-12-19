@@ -1,6 +1,6 @@
 -- Ya-ya score tracker.
 -- Create the administrator in Supabase Auth first, then replace every
--- __ADMIN_USER_UUID__ below with that user's Auth user UUID before running.
+-- Replaced with the administrator Auth user UUID 8ed9d52d-0fde-4772-b24b-fc3a01bc48dc.
 -- This creates the documented table only when absent and never deletes rows.
 
 begin;
@@ -92,19 +92,19 @@ create policy tracker_state_admin_insert
   on public.tracker_state
   for insert
   to authenticated
-  with check (auth.uid() = '__ADMIN_USER_UUID__'::uuid);
+  with check (auth.uid() = '8ed9d52d-0fde-4772-b24b-fc3a01bc48dc'::uuid);
 
 create policy tracker_state_admin_update
   on public.tracker_state
   for update
   to authenticated
-  using (auth.uid() = '__ADMIN_USER_UUID__'::uuid)
-  with check (auth.uid() = '__ADMIN_USER_UUID__'::uuid);
+  using (auth.uid() = '8ed9d52d-0fde-4772-b24b-fc3a01bc48dc'::uuid)
+  with check (auth.uid() = '8ed9d52d-0fde-4772-b24b-fc3a01bc48dc'::uuid);
 
 create policy tracker_state_admin_delete
   on public.tracker_state
   for delete
   to authenticated
-  using (auth.uid() = '__ADMIN_USER_UUID__'::uuid);
+  using (auth.uid() = '8ed9d52d-0fde-4772-b24b-fc3a01bc48dc'::uuid);
 
 commit;

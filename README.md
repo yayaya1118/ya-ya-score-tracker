@@ -9,13 +9,13 @@
 ## 设置 Supabase 管理员和数据库
 
 1. 在 Supabase Dashboard → **Authentication → Users** 创建管理员邮箱/密码用户。使用 Dashboard 创建，不要开放公开注册。创建后复制该用户的 **UID**。
-2. 打开 `supabase/init.sql`，将其中所有 `__ADMIN_USER_UUID__` 替换为刚复制的 Auth 用户 UID（保留单引号），然后在 SQL Editor 执行完整脚本。脚本仅创建缺失的 tracker 表；为该表启用 RLS，并重设该表的策略和表级 grants，不删除行数据。匿名 `anon` 只有 `SELECT`；`authenticated` 角色的新增、修改、删除策略均校验 `auth.uid()` 等于指定 UID。每次更换管理员 UID 时，需同步更新脚本中的 UID 并重新执行。
+2. 仓库中的 `supabase/init.sql` 已设置为管理员 UID `8ed9d52d-0fde-4772-b24b-fc3a01bc48dc`；直接在 SQL Editor 执行完整脚本即可。脚本仅创建缺失的 tracker 表；为该表启用 RLS，并重设该表的策略和表级 grants，不删除行数据。匿名 `anon` 只有 `SELECT`；`authenticated` 角色的新增、修改、删除策略均校验 `auth.uid()` 等于指定 UID。更换管理员账号时，必须先重新替换脚本中的三个策略 UID，再重新执行。
 3. 确认 Email provider 已启用，并关闭公开注册（**Authentication → Providers → Email → Allow new users to sign up**）。只保留你自己在 Dashboard 创建的管理员账号。管理员在网站用该邮箱和密码登录。
 4. 确认部署的网站域名已加入 **Authentication → URL Configuration → Redirect URLs**（例如 `https://yayaya1118.github.io/ya-ya-score-tracker/**`）。
 
 ## 配置网站连接
 
-Supabase **Project URL** 和 **publishable/anon key** 是浏览器端公开配置，不是管理员凭据；绝不要放入 `service_role`/secret key。首次打开页面后，在“连接公开进度”中填写 Project URL、publishable/anon key 和管理员 UID，点击连接。配置保存在当前浏览器本地；访客需要在自己的浏览器填入相同的公开配置后即可匿名查看，管理员在自己的浏览器另外登录。发布端没有嵌入项目密钥或管理员密码。
+Supabase **Project URL** 和 **publishable/anon key** 是浏览器端公开配置，不是管理员凭据；绝不要放入 `service_role`/secret key。仓库已使用当前项目的公开 Project URL、publishable key 和管理员 UID 作为默认配置。访客打开页面后可直接匿名读取，管理员在自己的浏览器另外登录。公开配置也可在“连接公开进度”区域修改并保存在当前浏览器本地；发布端没有嵌入管理员密码或 service_role/secret key。
 
 首次连接且云端还没有 `tracker_state` 记录时，访客只会看到“尚未初始化”；管理员登录后可显式初始化默认目标/当前本机数据。初始化只使用 `INSERT`，不会覆盖已有云端记录。管理员以后保存设置和每日记录时更新该单行的 `target`、`rate`、`entries`。删除某一天的日记是经 RLS 保护的 `UPDATE entries`；单行数据库的直接 `DELETE` 也仅授权给管理员。
 
