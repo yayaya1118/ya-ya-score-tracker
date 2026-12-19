@@ -97,6 +97,7 @@ function render() {
   $('adminControls').hidden = !isAdmin;
   $('adminSession').hidden = !session;
   $('loginPanel').hidden = Boolean(session);
+  $('cloudConfigCard').hidden = !isAdmin;
   $('initCloud').hidden = !isAdmin || rowExists;
   $('clearBtn').hidden = !isAdmin || data.entries.length === 0;
   for (const formId of ['settingsForm', 'entryForm']) {
